@@ -1,0 +1,4 @@
+# NerithInspect configuration
+# Locations are saved automatically with /ssloc set and /ssback set
+locations: {}
+pending-return: []
