@@ -4,7 +4,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -12,7 +11,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -108,19 +106,16 @@ public final class InspectCommands implements CommandExecutor, TabCompleter {
     private void handleDiscord(CommandSender sender) {
         Component link = Component.text(DISCORD_URL, NamedTextColor.GREEN)
                 .clickEvent(ClickEvent.openUrl(DISCORD_URL));
-        sender.sendMessage(link);
 
-        Title title = Title.title(
-                Component.text("Join our Discord!", NamedTextColor.GREEN),
-                Component.text("discord.gg/nerithmc", NamedTextColor.GRAY),
-                Title.Times.times(Duration.ofMillis(500), Duration.ofSeconds(5), Duration.ofMillis(500)));
-
-        Component message = Component.text("Join our Discord for news, support and events: ", NamedTextColor.WHITE)
+        Component message = Component.text("Join our Discord: ", NamedTextColor.WHITE)
                 .append(link);
 
+        sender.sendMessage(message);
+
         for (Player p : Bukkit.getOnlinePlayers()) {
-            p.showTitle(title);
-            p.sendMessage(message);
+            if (!p.equals(sender)) {
+                p.sendMessage(message);
+            }
         }
     }
 
