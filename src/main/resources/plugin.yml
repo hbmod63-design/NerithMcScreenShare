@@ -1,0 +1,36 @@
+name: NerithInspect
+version: 1.0.0
+main: com.nerith.inspect.InspectPlugin
+api-version: '1.21'
+author: Nerith
+description: Player inspection system
+
+commands:
+  ss:
+    description: List online players
+    usage: /ss
+    permission: nerith.inspect
+  ssloc:
+    description: Set the inspection spot or inspect a player
+    usage: /ssloc <player|set>
+    permission: nerith.inspect
+  ssback:
+    description: Set the return spot
+    usage: /ssback set
+    permission: nerith.inspect
+  unss:
+    description: End an inspection and send the player back
+    usage: /unss <player>
+    permission: nerith.inspect
+  admit:
+    description: Admit during an inspection
+    usage: /admit
+  discord:
+    description: Show the Discord link and alert all players
+    usage: /discord
+    permission: nerith.inspect
+
+permissions:
+  nerith.inspect:
+    description: Access to inspection commands
+    default: op
