@@ -9,7 +9,7 @@ commands:
   ss:
     description: List online players
     usage: /ss
-    permission: nerith.inspect
+    permission: nerith.inspect.ss
   ssloc:
     description: Set the inspection spot or inspect a player
     usage: /ssloc <player|set>
@@ -21,16 +21,21 @@ commands:
   unss:
     description: End an inspection and send the player back
     usage: /unss <player>
-    permission: nerith.inspect
+    permission: nerith.inspect.unss
   admit:
     description: Admit during an inspection
     usage: /admit
   discord:
-    description: Show the Discord link and alert all players
+    description: Show the Discord link to all players
     usage: /discord
-    permission: nerith.inspect
 
 permissions:
   nerith.inspect:
     description: Access to inspection commands
+    default: op
+  nerith.inspect.ss:
+    description: Permission to use /ss
+    default: op
+  nerith.inspect.unss:
+    description: Permission to use /unss
     default: op
